@@ -8,6 +8,10 @@ class FeedPage(BasePage):
     TODAY_COUNTER = (By.XPATH, "//p[text()='Выполнено за сегодня:']/following-sibling::p[contains(@class, 'OrderFeed_number__2MbrQ')]")
     WORK_IN_PROGRESS_LIST = (By.XPATH, "//ul[contains(@class, 'OrderFeed_orderListReady')]//li")
 
+    @allure.step("Проверить, открыта ли страница ленты заказов")
+    def is_open(self):
+        return self.is_visible(self.ALL_TIME_COUNTER, timeout=5)
+
     @allure.step("Получить счётчик 'Выполнено за все время'")
     def get_all_time_counter(self):
         text = self.get_text(self.ALL_TIME_COUNTER)
